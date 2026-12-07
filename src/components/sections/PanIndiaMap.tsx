@@ -11,8 +11,8 @@
  * Below the map: "beyond the catalogue": custom parts made to a sample, drawing or photo.
  *
  * HONESTY (§19): no export or country claims, no country / city names, no flags, no capacity
- * figures. The outward arcs end in continental interiors, never at a port, and the caption says they
- * are illustrative. See ADR-012.
+ * figures. The outward arcs end in continental interiors, never at a port. The caption ("we can arrange
+ * delivery to these regions") is client-directed copy: confirm it with the client. See ADR-012.
  *
  * Motion (once, on scroll-in): the map settles in, the origin lights, domestic arcs draw, then the
  * outward arcs sweep across the world; afterwards a light travels each arc on a loop while the
@@ -263,7 +263,7 @@ export default function PanIndiaMap() {
                 viewBox={`0 0 ${MAP_W} ${MAP_H}`}
                 fill="none"
                 role="img"
-                aria-label="World map. Chandigarh is marked as the amber origin of the Pan Bharat delivery network. Fine arcs fan out across India for deliveries today, and paler arcs reach across the world: they are illustrative and show ambition, not delivery destinations."
+                aria-label="World map. Chandigarh is marked as the amber origin of the Pan Bharat delivery network. Fine arcs fan out across India for deliveries today, and paler arcs reach across the world: they show the regions beyond India that we can arrange delivery to."
               >
                 <defs>
                   {domestic.map((a, i) => (
@@ -356,7 +356,7 @@ export default function PanIndiaMap() {
           </div>
 
           <figcaption className="pim-foot">
-            <p className="pim-note">Illustrative. Arcs show direction of travel, not delivery destinations.</p>
+            <p className="pim-note">Beyond India, we can arrange delivery to these regions as well.</p>
           </figcaption>
         </figure>
 
