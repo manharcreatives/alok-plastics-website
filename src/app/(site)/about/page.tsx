@@ -13,6 +13,8 @@ import FoldEdge, { FOLD_SECTION_CSS } from '@/components/sections/FoldEdge';
 import Logo from '@/components/brand/Logo';
 import JourneyOrbit from '@/components/sections/JourneyOrbit';
 import Reveal from '@/components/ui/Reveal';
+import PortraitCard from '@/components/ui/PortraitCard';
+import { PORTRAIT_CSS } from '@/components/ui/portraitCss';
 import { site } from '@/content/site';
 import { brandIdea, story, vision, mission, coreValues } from '@/components/about/aboutContent';
 import { Eyebrow, SECTION_CSS, SectionHead, WRAP_STYLE } from '@/components/about/parts';
@@ -48,6 +50,7 @@ function splitValue(t: string): [string, string] {
 const CSS = `
 ${SECTION_CSS}
 ${FOLD_SECTION_CSS}
+${PORTRAIT_CSS}
 
 /* Brand idea */
 .ab-idea { background: var(--surface); }
@@ -106,15 +109,19 @@ ${FOLD_SECTION_CSS}
   background: repeating-linear-gradient(-44deg, transparent 0 18px, color-mix(in srgb, var(--burgundy) 14%, transparent) 18px 19px);
   -webkit-mask-image: linear-gradient(to left, var(--ink), transparent 90%); mask-image: linear-gradient(to left, var(--ink), transparent 90%); }
 
-/* Leadership */
-.ab-lead { background: var(--surface); }
-.ab-plates { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-lg); }
+/* Leadership: two portraits, the second sits lower for an editorial stagger */
+.ab-lead { background: var(--surface); position: relative; overflow: hidden; }
+.ab-lead::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 52%; pointer-events: none;
+  background: radial-gradient(ellipse 60% 90% at 50% 0%, color-mix(in srgb, var(--pink-soft) 70%, transparent) 0%, transparent 70%); }
+.ab-lead > * { position: relative; }
+.ab-plates { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-xl) var(--space-lg); max-width: 1200px; margin-inline: auto; }
 .ab-plate { padding: 0; }
 .ab-plate__head { display: flex; justify-content: space-between; align-items: center; padding: var(--space-xs) var(--space-sm); border-bottom: 1px solid var(--grey-metal); font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; color: var(--grey-metal); }
 .ab-plate__head b { color: var(--burgundy); font-weight: 600; }
 .ab-plate__name { font-family: var(--font-archivo); font-variation-settings: "wdth" 125; font-weight: 650; font-size: var(--fs-h2); letter-spacing: var(--tr-h2); line-height: var(--lh-h2); color: var(--ink); margin: 0; padding: var(--space-lg) var(--space-sm) var(--space-sm); }
 .ab-plate__foot { padding: 0 var(--space-sm) var(--space-sm); font-size: 0.875rem; color: var(--muted); margin: 0; }
-
+.ab-plate__no { display: block; margin: 0 0 var(--space-sm); font-family: var(--font-archivo), sans-serif; font-size: var(--fs-label); line-height: var(--lh-label); letter-spacing: var(--tr-label); text-transform: uppercase; font-weight: 600; color: var(--burgundy); }
+.ab-plate__no span { color: var(--grey-metal-text); }
 
 /* Culture teaser */
 .ab-culture { background: var(--surface); }
@@ -126,7 +133,8 @@ ${FOLD_SECTION_CSS}
 .ab-culture__link:hover .ab-culture__arrow { transform: translate3d(2px, -2px, 0); background: var(--burgundy-deep); }
 
 @media (min-width: 768px) {
-    .ab-plates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ab-plates { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .ab-plates > li:nth-child(2) { margin-top: var(--space-xl); }
   .ab-val--hero { padding: var(--space-xl) var(--space-lg); }
   .ab-val { padding: var(--space-lg); min-height: 240px; }
   .ab-culture__link { grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-xl); }
@@ -286,11 +294,16 @@ export default function AboutPage() {
           <ul className="ab-plates">
             {owners.map((o, i) => (
               <li key={o.name}>
-                <Reveal className="cp-sheet ab-plate" delay={i * 120}>
-                  <div className="ab-plate__head"><b>{o.title}</b></div>
-                  <p className="ab-plate__name">{o.name}</p>
-                  <p className="ab-plate__foot">Alok Plastics</p>
-                </Reveal>
+                <span className="ab-plate__no">{String(i + 1).padStart(2, '0')} <span>/ {String(owners.length).padStart(2, '0')}</span></span>
+                {o.photo ? (
+                  <PortraitCard photo={o.photo} alt={o.photoAlt ?? `${o.name}, ${o.title} of ${site.name}`} name={o.name} title={o.title} delay={i * 0.18} />
+                ) : (
+                  <Reveal className="cp-sheet ab-plate" delay={i * 120}>
+                    <div className="ab-plate__head"><b>{o.title}</b></div>
+                    <p className="ab-plate__name">{o.name}</p>
+                    <p className="ab-plate__foot">Alok Plastics</p>
+                  </Reveal>
+                )}
               </li>
             ))}
           </ul>

@@ -16,8 +16,8 @@ export const site: SiteConfig = {
   foundingYear: 1998,
 
   owners: [
-    { name: 'Gopal Kumar', title: 'Owner' },
-    { name: 'Aalok Kumar', title: 'CEO' },
+    { name: 'Gopal Kumar', title: 'Owner', photo: '/images/leadership/gopal-kumar-owner', photoAlt: 'Gopal Kumar, Owner of Alok Plastics, seated in the Alok Plastics office' },
+    { name: 'Aalok Kumar', title: 'CEO', photo: '/images/leadership/aalok-kumar-ceo', photoAlt: 'Aalok Kumar, CEO of Alok Plastics, seated in the Alok Plastics office' },
   ],
 
   contact: {

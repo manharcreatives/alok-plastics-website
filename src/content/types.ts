@@ -199,7 +199,7 @@ export type SiteConfig = {
   };
   domain: string;
   foundingYear: number;
-  owners: { name: string; title: string }[];
+  owners: { name: string; title: string; photo?: string; photoAlt?: string }[];
   contact: ContactInfo;
   showPrices: boolean;              // false at launch — §6.4
   hero: {

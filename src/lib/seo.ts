@@ -91,7 +91,7 @@ export function organizationJsonLd(): Json {
     foundingDate: String(site.foundingYear),
     address: postalAddress(),
     // Roles exactly as stated by the client; `employee` (not `founder`) until confirmed.
-    employee: site.owners.map(o => ({ '@type': 'Person', name: o.name, jobTitle: o.title })),
+    employee: site.owners.map(o => ({ '@type': 'Person', name: o.name, jobTitle: o.title, ...(o.photo ? { image: absoluteUrl(`${o.photo}.webp`) } : {}) })),
     knowsAbout: [
       ...productGroups.map(g => g.name),
       'Float Valve', 'F-Bush', 'Connecting Bush', 'Ventilation Jalli',

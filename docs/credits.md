@@ -10,6 +10,12 @@ All open-source assets and libraries used in this project.
 
 ---
 
+## World Map (Pan Bharat section)
+
+**Source:** Natural Earth 1:50m Gray Earth shaded relief with water (`GRAY_50M_SR_W`, github.com/nvkelso/natural-earth-raster) and Natural Earth 1:50m land polygons (`ne_50m_land.geojson`, github.com/nvkelso/natural-earth-vector). **Licence:** public domain (naturalearthdata.com/about/terms-of-use). Colour-graded to the brand burgundy ramp and cropped to 84 N to 58 S by `scripts/make-world-map.py`; output `public/images/backgrounds/world-map-burgundy.webp`. The image carries land and relief only: no country borders, no names.
+
+---
+
 ## Fonts (self-hosted via next/font/google)
 
 | Font | Licence | Source |

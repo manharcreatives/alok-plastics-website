@@ -13,6 +13,9 @@ import { useRef } from 'react';
 import { useMaskRise } from '@/hooks/useMotion';
 import { uspPullQuote } from '@/content/journey';
 import PhotoBg from '@/components/ui/PhotoBg';
+import PortraitCard from '@/components/ui/PortraitCard';
+import { PORTRAIT_CSS } from '@/components/ui/portraitCss';
+import { site } from '@/content/site';
 import FoldEdge, { FOLD_SECTION_CSS } from './FoldEdge';
 
 const HIGHLIGHT = 'orders that keep coming back';
@@ -20,7 +23,9 @@ const HIGHLIGHT = 'orders that keep coming back';
 const [NAME, ...REST] = uspPullQuote.attribution.split(', ');
 const ROLE = REST.join(', ');
 
-const CSS = FOLD_SECTION_CSS + `
+const CEO = site.owners.find(o => o.title === 'CEO');
+
+const CSS = FOLD_SECTION_CSS + PORTRAIT_CSS + `
   .cq { --pad-top: calc(var(--section-y) * 1.1); background: var(--burgundy-night); color: var(--surface); padding-bottom: calc(var(--section-y) * 1.1); padding-left: var(--grid-page-padding); padding-right: var(--grid-page-padding); overflow: hidden; isolation: isolate; }
   .cq-art { position: absolute; inset: 0; z-index: 0; pointer-events: none;
     background:
@@ -34,6 +39,8 @@ const CSS = FOLD_SECTION_CSS + `
   .cq-shade { position: absolute; inset: 0; z-index: 1; pointer-events: none;
     background: linear-gradient(90deg, color-mix(in srgb, var(--burgundy-night) 88%, transparent) 0%, color-mix(in srgb, var(--burgundy-night) 55%, transparent) 60%, color-mix(in srgb, var(--burgundy-night) 80%, transparent) 100%); }
   .cq-in { position: relative; z-index: 2; max-width: calc(var(--grid-max) + 2 * var(--grid-page-padding)); margin: 0 auto; }
+  .cq-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); align-items: center; }
+  .cq-side { width: min(100%, 320px); }
   .cq-fig { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
   .cq-mark { display: block; width: clamp(56px, 9vw, 120px); height: auto; color: var(--rose); }
   .cq-k { display: inline-flex; align-items: center; gap: 10px; margin: 0; font-family: var(--font-archivo), sans-serif; font-size: var(--fs-label); line-height: var(--lh-label); letter-spacing: var(--tr-label); text-transform: uppercase; font-weight: 600; color: var(--rose-pale); }
@@ -45,6 +52,8 @@ const CSS = FOLD_SECTION_CSS + `
   .cq-name { display: block; font-family: var(--font-archivo); font-size: 1.125rem; font-weight: 650; color: var(--surface); }
   .cq-role { display: block; font-size: 0.9375rem; color: var(--rose-pale); }
   @media (min-width: 1024px) {
+    .cq-layout { grid-template-columns: minmax(0, 1fr) minmax(280px, 360px); gap: var(--space-xl); }
+    .cq-side { width: 100%; justify-self: end; }
     .cq-fig { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-xl); align-items: start; }
     .cq-mark { grid-row: 1 / span 3; margin-top: var(--space-xs); }
   }
@@ -63,7 +72,7 @@ export default function CeoQuote() {
       <PhotoBg src="/images/backgrounds/ceo-quote.webp" opacity={0.4} position="center 30%" />
       <div aria-hidden="true" className="cq-shade" />
       <FoldEdge variant="diag" />
-      <div className="cq-in">
+      <div className="cq-in cq-layout">
         <figure className="cq-fig">
           <svg className="cq-mark" viewBox="0 0 96 72" fill="currentColor" aria-hidden="true">
             <path d="M0 72V40C0 17 12 4 36 0l4 10C26 14 20 22 20 32h20v40H0zm56 0V40C56 17 68 4 92 0l4 10C82 14 76 22 76 32h20v40H56z" />
@@ -79,6 +88,11 @@ export default function CeoQuote() {
             <span><span className="cq-name">{NAME}</span><span className="cq-role">{ROLE}</span></span>
           </figcaption>
         </figure>
+        {CEO?.photo && (
+          <div className="cq-side">
+            <PortraitCard photo={CEO.photo} alt={CEO.photoAlt ?? `${CEO.name}, ${CEO.title}`} name={CEO.name} title={CEO.title} tone="dark" size="sm" caption={false} sizes="(min-width: 1024px) 360px, 320px" />
+          </div>
+        )}
       </div>
     </section>
   );
